@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+dist-electron/
+release/
+test-artifacts/
+harmony/artifacts/
+harmony/.ui-backup-*/
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+
+# Local machine / registry config
+.npmrc
+
+# Accidental PowerShell-expanded path directory
+%SystemDrive%/

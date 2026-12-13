@@ -1,0 +1,52 @@
+appId: com.zhenzhu.desktop
+productName: 真珠
+copyright: Copyright © 2026 真珠
+directories:
+  output: release
+  buildResources: build
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - build/*.png
+  - build/*.svg
+  - package.json
+  - "!**/*.map"
+asar: false
+extraMetadata:
+  name: zhenzhu
+  version: 3.2.5
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  artifactName: Zhenzhu-${version}-${arch}.${ext}
+  requestedExecutionLevel: requireAdministrator
+nsis:
+  oneClick: false
+  perMachine: false
+  allowElevation: true
+  include: build/installer.nsh
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 真珠
+  artifactName: Zhenzhu-${version}-Setup.${ext}
+  uninstallDisplayName: 真珠
+portable:
+  artifactName: Zhenzhu-${version}-Portable.${ext}
+  requestExecutionLevel: admin
+mac:
+  category: public.app-category.utilities
+  target:
+    - dmg
+  artifactName: Zhenzhu-${version}-${arch}.${ext}
+linux:
+  category: Utility
+  target:
+    - AppImage
+  artifactName: Zhenzhu-${version}-${arch}.${ext}
